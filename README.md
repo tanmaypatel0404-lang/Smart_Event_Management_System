@@ -753,6 +753,26 @@ By developing this project, I gained practical knowledge of:
 - Data Retrieval and Analysis.
 
 --
+<img width="450" height="185" alt="GROUP BY" src="https://github.com/user-attachments/assets/98678465-f2d3-49c3-b952-87e5458d2404" />
+<img width="301" height="177" alt="FULL OUTER JOIN" src="https://github.com/user-attachments/assets/dd4a8187-80bb-431c-8392-c54382d01484" />
+<img width="296" height="157" alt="DATE   TIME" src="https://github.com/user-attachments/assets/9c9c16e3-3790-4b09-a7ec-b09f4a23ec1a" />
+<img width="330" height="158" alt="AVG" src="https://github.com/user-attachments/assets/3d5a5886-6314-491c-8ea2-26d901ac9bc9" />
+<img width="609" height="129" alt="AND" src="https://github.com/user-attachments/assets/2b6d4287-0b48-4bc9-89d2-8d32b17d1c4c" />
+<img width="607" height="152" alt="HAVING" src="https://github.com/user-attachments/assets/b33f2214-1370-4b9a-a315-c56c2d454e3d" />
+<img width="556" height="188" alt="INNER JOIN" src="https://github.com/user-attachments/assets/282615cf-4ff7-4909-b878-a1610535ae9a" />
+<img width="396" height="167" alt="LEFT JOIN" src="https://github.com/user-attachments/assets/d7a4d276-fa80-4739-b148-6b1bc6f83993" />
+<img width="836" height="169" alt="LIMIT" src="https://github.com/user-attachments/assets/a7a12f81-3b73-4c28-857a-26eb1afcb011" />
+<img width="702" height="185" alt="NOT" src="https://github.com/user-attachments/assets/20b7e77c-d664-475c-ba63-a8f931785975" />
+<img width="670" height="142" alt="OR" src="https://github.com/user-attachments/assets/e7030404-8252-4c19-a8e8-036567462f00" />
+<img width="429" height="161" alt="PAYMENT STATUS" src="https://github.com/user-attachments/assets/079b1fca-8834-41bc-b0e5-8a1a9acd2bf9" />
+<img width="690" height="169" alt="ORDER BY" src="https://github.com/user-attachments/assets/bc8f2c46-c8d6-45c7-865e-260436c46cb9" />
+<img width="398" height="144" alt="WINDOW FUNCTION" src="https://github.com/user-attachments/assets/730d781c-0677-41d2-b14e-615d1714d88b" />
+<img width="715" height="153" alt="WHERE" src="https://github.com/user-attachments/assets/242a5b94-0251-4617-8c67-d09c0b536358" />
+<img width="856" height="169" alt="UPDATE" src="https://github.com/user-attachments/assets/c19e29b4-6f04-49c8-92cf-e9e249208ca7" />
+<img width="514" height="152" alt="TICKETS SALES" src="https://github.com/user-attachments/assets/83657bcb-0feb-4c17-bea9-ab5fa725eb0c" />
+<img width="773" height="144" alt="SEARCH" src="https://github.com/user-attachments/assets/7f62f877-1a27-48b1-995b-94f76bbbf3fb" />
+<img width="684" height="166" alt="READ" src="https://github.com/user-attachments/assets/65ba1676-29b3-41e8-acfa-1cffd5c1a059" />
+
 
 <p align="center">
   **Made with ❤️ using MySQL**
