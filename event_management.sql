@@ -1,316 +1,315 @@
-CREATE DATABASE Smart_Event_Management_System;
-USE Smart_Event_Management_System;
+create database smart_event_management_system;
+use smart_event_management_system;
 
--- CREATE TABLES
+-- create tables
 
-CREATE TABLE IF NOT EXISTS Venues (
-    venue_id INT PRIMARY KEY,
-    venue_name VARCHAR(100),
-    location VARCHAR(100),
-    capacity INT
+create table venues (
+    venue_id int primary key,
+    venue_name varchar(100),
+    location varchar(100),
+    capacity int
 );
 
-CREATE TABLE IF NOT EXISTS Organizers (
-    organizer_id INT PRIMARY KEY,
-    organizer_name VARCHAR(100),
-    contact_email VARCHAR(100),
-    phone_number VARCHAR(15)
+create table organizers (
+    organizer_id int primary key,
+    organizer_name varchar(100),
+    contact_email varchar(100),
+    phone_number varchar(15)
 );
 
-CREATE TABLE IF NOT EXISTS Events (
-    event_id INT PRIMARY KEY,
-    event_name VARCHAR(100),
-    event_date DATE,
-    venue_id INT,
-    organizer_id INT,
-    ticket_price DECIMAL(10,2),
-    total_seats INT,
-    available_seats INT,
-    FOREIGN KEY (venue_id) REFERENCES Venues(venue_id),
-    FOREIGN KEY (organizer_id) REFERENCES Organizers(organizer_id)
+create table events (
+    event_id int primary key,
+    event_name varchar(100),
+    event_date date,
+    venue_id int,
+    organizer_id int,
+    ticket_price decimal(10,2),
+    total_seats int,
+    available_seats int,
+    foreign key (venue_id) references venues(venue_id),
+    foreign key (organizer_id) references organizers(organizer_id)
 );
 
-CREATE TABLE IF NOT EXISTS Attendees (
-    attendee_id INT PRIMARY KEY,
-    name VARCHAR(100),
-    email VARCHAR(100),
-    phone_number VARCHAR(15)
+create table attendees (
+    attendee_id int primary key,
+    name varchar(100),
+    email varchar(100),
+    phone_number varchar(15)
 );
 
-CREATE TABLE IF NOT EXISTS Tickets (
-    ticket_id INT PRIMARY KEY,
-    event_id INT,
-    attendee_id INT,
-    booking_date DATE,
-    status VARCHAR(20),
-    FOREIGN KEY (event_id) REFERENCES Events(event_id),
-    FOREIGN KEY (attendee_id) REFERENCES Attendees(attendee_id)
+create table tickets (
+    ticket_id int primary key,
+    event_id int,
+    attendee_id int,
+    booking_date date,
+    status varchar(20),
+    foreign key (event_id) references events(event_id),
+    foreign key (attendee_id) references attendees(attendee_id)
 );
 
-CREATE TABLE IF NOT EXISTS Payments (
-    payment_id INT PRIMARY KEY,
-    ticket_id INT,
-    amount_paid DECIMAL(10,2),
-    payment_status VARCHAR(20),
-    payment_date DATETIME,
-    FOREIGN KEY (ticket_id) REFERENCES Tickets(ticket_id)
+create table payments (
+    payment_id int primary key,
+    ticket_id int,
+    amount_paid decimal(10,2),
+    payment_status varchar(20),
+    payment_date datetime,
+    foreign key (ticket_id) references tickets(ticket_id)
 );
 
--- INSERT SAMPLE RECORDS
--- Run these INSERT queries only once.
+-- insert sample records
+-- run these insert queries only once.
 
+insert into venues values
+(1, 'city hall', 'ahmedabad', 500),
+(2, 'green garden', 'surat', 300),
+(3, 'riverside arena', 'vadodara', 800),
+(4, 'community center', 'valsad', 200),
+(5, 'grand auditorium', 'rajkot', 600);
 
-INSERT INTO Venues VALUES
-(1, 'City Hall', 'Ahmedabad', 500),
-(2, 'Green Garden', 'Surat', 300),
-(3, 'Riverside Arena', 'Vadodara', 800),
-(4, 'Community Center', 'Valsad', 200),
-(5, 'Grand Auditorium', 'Rajkot', 600);
+insert into organizers values
+(1, 'aarav events', 'aarav@gmail.com', '9876500001'),
+(2, 'creative planners', 'creative@gmail.com', '9876500002'),
+(3, 'event masters', 'masters@gmail.com', '9876500003'),
+(4, 'star organization', null, '9876500004'),
+(5, 'nextgen events', 'nextgen@gmail.com', '9876500005');
 
-INSERT INTO Organizers VALUES
-(1, 'Aarav Events', 'aarav@gmail.com', '9876500001'),
-(2, 'Creative Planners', 'creative@gmail.com', '9876500002'),
-(3, 'Event Masters', 'masters@gmail.com', '9876500003'),
-(4, 'Star Organization', NULL, '9876500004'),
-(5, 'NextGen Events', 'nextgen@gmail.com', '9876500005');
+insert into events values
+(1, 'music festival', '2026-12-20', 1, 1, 500, 500, 80),
+(2, 'gaming tournament', '2026-12-25', 4, 2, 250, 200, 120),
+(3, 'tech conference', '2027-01-15', 3, 3, 800, 800, 500),
+(4, 'food carnival', '2027-02-10', 2, 4, 300, 300, 40),
+(5, 'business summit', '2027-03-05', 5, 5, 1000, 600, 250);
 
-INSERT INTO Events VALUES
-(1, 'Music Festival', '2026-12-20', 1, 1, 500, 500, 80),
-(2, 'Gaming Tournament', '2026-12-25', 4, 2, 250, 200, 120),
-(3, 'Tech Conference', '2027-01-15', 3, 3, 800, 800, 500),
-(4, 'Food Carnival', '2027-02-10', 2, 4, 300, 300, 40),
-(5, 'Business Summit', '2027-03-05', 5, 5, 1000, 600, 250);
+insert into attendees values
+(1, 'rohan patel', 'rohan@gmail.com', '9000000001'),
+(2, 'priya shah', 'priya@gmail.com', '9000000002'),
+(3, 'karan mehta', 'karan@gmail.com', '9000000003'),
+(4, 'neha desai', null, '9000000004'),
+(5, 'arjun joshi', 'arjun@gmail.com', '9000000005'),
+(6, 'diya shah', 'diya@gmail.com', '9000000006'),
+(7, 'meet patel', 'meet@gmail.com', '9000000007'),
+(8, 'anaya trivedi', 'anaya@gmail.com', '9000000008');
 
-INSERT INTO Attendees VALUES
-(1, 'Rohan Patel', 'rohan@gmail.com', '9000000001'),
-(2, 'Priya Shah', 'priya@gmail.com', '9000000002'),
-(3, 'Karan Mehta', 'karan@gmail.com', '9000000003'),
-(4, 'Neha Desai', NULL, '9000000004'),
-(5, 'Arjun Joshi', 'arjun@gmail.com', '9000000005'),
-(6, 'Diya Shah', 'diya@gmail.com', '9000000006'),
-(7, 'Meet Patel', 'meet@gmail.com', '9000000007'),
-(8, 'Anaya Trivedi', 'anaya@gmail.com', '9000000008');
+insert into tickets values
+(1, 1, 1, '2026-11-20', 'confirmed'),
+(2, 1, 2, '2026-11-21', 'confirmed'),
+(3, 2, 3, '2026-11-22', 'confirmed'),
+(4, 2, 4, '2026-11-23', 'pending'),
+(5, 3, 5, '2026-11-24', 'confirmed'),
+(6, 4, 6, '2026-11-25', 'cancelled'),
+(7, 5, 7, '2026-11-26', 'confirmed'),
+(8, 5, 8, '2026-11-27', 'pending');
 
-INSERT INTO Tickets VALUES
-(1, 1, 1, '2026-11-20', 'Confirmed'),
-(2, 1, 2, '2026-11-21', 'Confirmed'),
-(3, 2, 3, '2026-11-22', 'Confirmed'),
-(4, 2, 4, '2026-11-23', 'Pending'),
-(5, 3, 5, '2026-11-24', 'Confirmed'),
-(6, 4, 6, '2026-11-25', 'Cancelled'),
-(7, 5, 7, '2026-11-26', 'Confirmed'),
-(8, 5, 8, '2026-11-27', 'Pending');
+insert into payments values
+(1, 1, 500, 'success', '2026-11-20 10:30:00'),
+(2, 2, 500, 'success', '2026-11-21 11:15:00'),
+(3, 3, 250, 'success', '2026-11-22 12:00:00'),
+(4, 4, 250, 'pending', '2026-11-23 13:20:00'),
+(5, 5, 800, 'success', '2026-11-24 14:10:00'),
+(6, 6, 300, 'failed', '2026-11-25 15:45:00'),
+(7, 7, 1000, 'success', '2026-11-26 16:30:00'),
+(8, 8, 1000, 'pending', '2026-11-27 17:00:00');
 
-INSERT INTO Payments VALUES
-(1, 1, 500, 'Success', '2026-11-20 10:30:00'),
-(2, 2, 500, 'Success', '2026-11-21 11:15:00'),
-(3, 3, 250, 'Success', '2026-11-22 12:00:00'),
-(4, 4, 250, 'Pending', '2026-11-23 13:20:00'),
-(5, 5, 800, 'Success', '2026-11-24 14:10:00'),
-(6, 6, 300, 'Failed', '2026-11-25 15:45:00'),
-(7, 7, 1000, 'Success', '2026-11-26 16:30:00'),
-(8, 8, 1000, 'Pending', '2026-11-27 17:00:00');
+-- view table data
 
--- VIEW TABLE DATA
+show tables;
 
-SHOW TABLES;
+select * from venues;
+select * from organizers;
+select * from events;
+select * from attendees;
+select * from tickets;
+select * from payments;
 
-SELECT * FROM Venues;
-SELECT * FROM Organizers;
-SELECT * FROM Events;
-SELECT * FROM Attendees;
-SELECT * FROM Tickets;
-SELECT * FROM Payments;
+-- crud operations
 
--- CRUD OPERATIONS
+-- create a new event
+insert into events values
+(6, 'sports day', '2027-04-15', 1, 1, 200, 100, 100);
 
--- CREATE a new event
-INSERT INTO Events VALUES
-(6, 'Sports Day', '2027-04-15', 1, 1, 200, 100, 100);
+-- view events
+select * from events;
 
--- VIEW events
-SELECT * FROM Events;
+-- update event price
+update events
+set ticket_price = 550
+where event_id = 1;
+select * from events;
 
--- UPDATE event price
-UPDATE Events
-SET ticket_price = 550
-WHERE event_id = 1;
-SELECT * FROM Events;
+-- delete the practice event
+delete from events
+where event_id = 6;
 
--- DELETE the practice event
-DELETE FROM Events
-WHERE event_id = 6;
+-- search event by name
+select * from events
+where event_name = 'music festival';
 
--- SEARCH event by name
-SELECT * FROM Events
-WHERE event_name = 'Music Festival';
+-- 5. where, having and limit
 
--- 5. WHERE, HAVING AND LIMIT
+-- events in ahmedabad
+select * from events
+where venue_id = 1;
 
--- Events in Ahmedabad
-SELECT * FROM Events
-WHERE venue_id = 1;
+-- first 5 events
+select * from events
+limit 5;
 
--- First 5 events
-SELECT * FROM Events
-LIMIT 5;
+-- events with more than 1 ticket
+select event_id, count(*) as total_tickets
+from tickets
+group by event_id
+having count(*) > 1;
 
--- Events with more than 1 ticket
-SELECT event_id, COUNT(*) AS total_tickets
-FROM Tickets
-GROUP BY event_id
-HAVING COUNT(*) > 1;
+-- attendees who booked a ticket in the last 7 days
+select * from tickets
+where booking_date >= curdate() - interval 7 day;
 
--- Attendees who booked a ticket in the last 7 days
-SELECT * FROM Tickets
-WHERE booking_date >= CURDATE() - INTERVAL 7 DAY;
+-- 6. and, or and not
 
--- 6. AND, OR AND NOT
+-- and
+select * from events
+where ticket_price > 200 and available_seats > 50;
 
--- AND
-SELECT * FROM Events
-WHERE ticket_price > 200 AND available_seats > 50;
+-- or
+select * from events
+where venue_id = 1 or venue_id = 2;
 
--- OR
-SELECT * FROM Events
-WHERE venue_id = 1 OR venue_id = 2;
+-- not
+select * from tickets
+where not status = 'cancelled';
 
--- NOT
-SELECT * FROM Tickets
-WHERE NOT status = 'Cancelled';
+-- 7. order by and group by
 
--- 7. ORDER BY AND GROUP BY
+-- sort events by date
+select * from events
+order by event_date asc;
 
--- Sort events by date
-SELECT * FROM Events
-ORDER BY event_date ASC;
+-- count tickets for each event
+select event_id, count(*) as total_tickets
+from tickets
+group by event_id;
 
--- Count tickets for each event
-SELECT event_id, COUNT(*) AS total_tickets
-FROM Tickets
-GROUP BY event_id;
+-- 8. aggregate functions
 
--- 8. AGGREGATE FUNCTIONS
+select sum(amount_paid) as total_amount
+from payments;
 
-SELECT SUM(amount_paid) AS total_amount
-FROM Payments;
+select avg(ticket_price) as average_price
+from events;
 
-SELECT AVG(ticket_price) AS average_price
-FROM Events;
+select max(ticket_price) as highest_price
+from events;
 
-SELECT MAX(ticket_price) AS highest_price
-FROM Events;
+select min(ticket_price) as lowest_price
+from events;
 
-SELECT MIN(ticket_price) AS lowest_price
-FROM Events;
+select count(*) as total_attendees
+from attendees;
 
-SELECT COUNT(*) AS total_attendees
-FROM Attendees;
+-- 9. primary key and foreign key
 
--- 9. PRIMARY KEY AND FOREIGN KEY
+describe venues;
+describe organizers;
+describe events;
+describe attendees;
+describe tickets;
+describe payments;
 
-DESCRIBE Venues;
-DESCRIBE Organizers;
-DESCRIBE Events;
-DESCRIBE Attendees;
-DESCRIBE Tickets;
-DESCRIBE Payments;
+-- 10. joins
 
--- 10. JOINS
+-- inner join
+select events.event_name, venues.venue_name
+from events
+inner join venues
+on events.venue_id = venues.venue_id;
 
--- INNER JOIN
-SELECT Events.event_name, Venues.venue_name
-FROM Events
-INNER JOIN Venues
-ON Events.venue_id = Venues.venue_id;
+-- left join
+select attendees.name, tickets.ticket_id
+from attendees
+left join tickets
+on attendees.attendee_id = tickets.attendee_id;
 
--- LEFT JOIN
-SELECT Attendees.name, Tickets.ticket_id
-FROM Attendees
-LEFT JOIN Tickets
-ON Attendees.attendee_id = Tickets.attendee_id;
+-- right join
+select events.event_name, tickets.ticket_id
+from tickets
+right join events
+on tickets.event_id = events.event_id;
 
--- RIGHT JOIN
-SELECT Events.event_name, Tickets.ticket_id
-FROM Tickets
-RIGHT JOIN Events
-ON Tickets.event_id = Events.event_id;
+-- full outer join
+select events.event_name, tickets.ticket_id
+from events
+left join tickets
+on events.event_id = tickets.event_id
+union
+select events.event_name, tickets.ticket_id
+from events
+right join tickets
+on events.event_id = tickets.event_id;
 
--- FULL OUTER JOIN
-SELECT Events.event_name, Tickets.ticket_id
-FROM Events
-LEFT JOIN Tickets
-ON Events.event_id = Tickets.event_id
-UNION
-SELECT Events.event_name, Tickets.ticket_id
-FROM Events
-RIGHT JOIN Tickets
-ON Events.event_id = Tickets.event_id;
+-- 11. subqueries
 
--- 11. SUBQUERIES
-
--- Events with ticket price above average
-SELECT * FROM Events
-WHERE ticket_price > (
-    SELECT AVG(ticket_price) FROM Events
+-- events with ticket price above average
+select * from events
+where ticket_price > (
+    select avg(ticket_price) from events
 );
 
--- Attendees who have booked tickets for more than one event
-SELECT * FROM Attendees
-WHERE attendee_id IN (
-    SELECT attendee_id
-    FROM Tickets
-    GROUP BY attendee_id
-    HAVING COUNT(DISTINCT event_id) > 1
+-- attendees who have booked tickets for more than one event
+select * from attendees
+where attendee_id in (
+    select attendee_id
+    from tickets
+    group by attendee_id
+    having count(distinct event_id) > 1
 );
 
--- 12. DATE AND TIME FUNCTIONS
+-- 12. date and time functions
 
-SELECT event_name, MONTH(event_date) AS event_month
-FROM Events;
+select event_name, month(event_date) as event_month
+from events;
 
-SELECT event_name, DATEDIFF(event_date, CURDATE()) AS days_left
-FROM Events;
+select event_name, datediff(event_date, curdate()) as days_left
+from events;
 
-SELECT payment_id, DATE_FORMAT(payment_date, '%Y-%m-%d')
-AS payment_date
-FROM Payments;
+select payment_id, date_format(payment_date, '%y-%m-%d')
+as payment_date
+from payments;
 
--- 13. STRING FUNCTIONS
+-- 13. string functions
 
-SELECT UPPER(organizer_name) FROM Organizers;
+select upper(organizer_name) from organizers;
 
-SELECT TRIM(name) FROM Attendees;
+select trim(name) from attendees;
 
-SELECT IFNULL(contact_email, 'Not Provided')
-FROM Organizers;
+select ifnull(contact_email, 'not provided')
+from organizers;
 
--- 14. WINDOW FUNCTIONS
+-- 14. window functions
 
--- Rank events by ticket price
-SELECT event_name, ticket_price,
-RANK() OVER (ORDER BY ticket_price DESC) AS event_rank
-FROM Events;
+-- rank events by ticket price
+select event_name, ticket_price,
+rank() over (order by ticket_price desc) as event_rank
+from events;
 
--- Running total of ticket prices
-SELECT event_name, ticket_price,
-SUM(ticket_price) OVER (ORDER BY event_date) AS running_total
-FROM Events;
+-- running total of ticket prices
+select event_name, ticket_price,
+sum(ticket_price) over (order by event_date) as running_total
+from events;
 
--- 15. CASE EXPRESSIONS
+-- 15. case expressions
 
-SELECT event_name, available_seats,
-CASE
-    WHEN available_seats < 50 THEN 'High Demand'
-    WHEN available_seats <= 150 THEN 'Moderate Demand'
-    ELSE 'Low Demand'
-END AS event_status
-FROM Events;
+select event_name, available_seats,
+case
+    when available_seats < 50 then 'high demand'
+    when available_seats <= 150 then 'moderate demand'
+    else 'low demand'
+end as event_status
+from events;
 
-SELECT payment_id, payment_status,
-CASE
-    WHEN payment_status = 'Success' THEN 'Successful'
-    WHEN payment_status = 'Failed' THEN 'Failed'
-    ELSE 'Pending'
-END AS payment_result
-FROM Payments;
+select payment_id, payment_status,
+case
+    when payment_status = 'success' then 'successful'
+    when payment_status = 'failed' then 'failed'
+    else 'pending'
+end as payment_result
+from payments;
